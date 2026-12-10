@@ -2,6 +2,221 @@
 
 This changelog tracks notable features, updates, fixes, tests, and maintenance work applied to the app since its creation. Entries are listed in reverse chronological order and are based on the non-merge Git history through commit `7ef3c8d`.
 
+## 2026-12-10
+
+- **Feature** — Admins can reserve a submission topic for a reviewer team within an instance. Matching enforces the restriction in both directions, uses standard matching for the remaining pool, and flags existing panel members outside the selected rules.
+- **Feature** — Admins can preview presentation confirmation, call-for-reviewers, review, and submission forms. Sample answers trigger the same conditional questions as the live forms and are discarded when the preview closes.
+- **Feature** — Admins can map custom email tags to submission questions, review questions, and decision annotations. Author email bodies resolve each tag for the recipient’s submission and separate answers from multiple reviewers. Copying a submission type or instance preserves its mappings.
+- **Deployment** — Apply `docs/database/custom-email-merge-fields.sql` before deploying to add storage for the tag mappings.
+
+## 2026-12-09
+
+- **Fix** — Submission Quick View can resend submission confirmations and payment receipts that have no linked template. It uses the instance defaults and rebuilds receipts from the recorded transaction reference, amount, and payment date.
+- **Feature** — Submission-author email templates can filter recipients by Accepted Confirmation. Select any combination of Yes, No, and Not answered, or leave all unchecked to include every confirmation status.
+- **Update** — Submission Quick View and its Excel export show Submission ID, submitting author email, and submission status. Admins can combine the ID and email filters. Internal IDs are omitted.
+- **Feature** — View delivery history for a submission and resend a message to its original recipients using its linked template and current submission data. Each resend appears as a separate delivery attempt.
+
+## 2026-12-08
+
+- **Feature** — Add a `{{decisionAnnotation}}` email merge field populated from each submission's saved decision annotation in previews, individual messages, bulk sends, reminders, and submission confirmations.
+- **Update** — Make the reviewer-form institution question optional in assignment matching. When omitted, topic matching remains available and institution variety uses the reviewer's profile Organization field, with directory names and aliases used for normalization.
+- **Fix** — Apply submission form visibility rules to reviewer pages and final submission summaries. Show “Work in progress?” with the saved Yes or No when the question applies, and display identical answers from duplicate branches once.
+- **Tests** — Use BigInt values compatible with the configured TypeScript target in the Comments to Authors email test.
+
+## 2026-12-07
+
+- **Feature** — Add a Degree merge field to all email template editors and populate it with the submitting author's degrees in previews and delivered emails.
+
+## 2026-12-04
+
+- **Fix** — Opening a late-submission link limits new dashboard submissions to the type selected for that link.
+- **Update** — Late-submission recipients now land on the dashboard after sign-in. Until their private deadline, they can finish their own pending entries in the current instance and start additional submissions of the selected type. Existing installations must reapply `docs/database/late-submission-access.sql` to allow multiple submissions per link.
+- **Fix** — Recipients can sign in from private late-submission links without triggering “Invalid login origin.” The private link code stays out of referrer headers.
+
+## 2026-12-03
+
+- **Update** — The reviewer assignment limit applies to new submissions in each run. Existing assignments still count toward workload balancing and projected totals.
+- **Update** — Proposed Assignments shows how many assignments each reviewer would gain in the current run and their total workload afterward. Both matching modes show the same counts on every row for that reviewer.
+
+## 2026-12-02
+
+- **Fix** — Submission Quick View lists and exports only active, non-test submissions.
+- **Update** — Dashboard test emails sample the most recently updated matching active submission whose linked submitting author has both a first and a last name. Submission-author template previews use the same lookup in both saved templates and the editor and show the full matching audience count. The test email confirmation displays the SES message ID, which the app also logs with the email history ID.
+
+## 2026-12-01
+
+- **Feature** — Add Manage Pages for submission types and sub-abstracts. Admins can add, rename, reorder, and delete empty pages, and move questions between pages while preserving saved responses. Authors use a single Questions screen.
+
+## 2026-11-25
+
+- Fix: Render presentation confirmation URLs as clickable links in email previews and delivery.
+- Feature: Add a Comments to Authors merge field for completed reviews in author notification emails.
+
+## 2026-11-23
+
+- Maintenance: Refresh locked dependencies, including Next.js 15.5.29 and React 19.3.1. Update the Vitest JSX configuration and verify that clicking the dialog backdrop still prompts before discarding author edits.
+- Feature: The Reports sidebar now groups Report Builder, Submission quick view, and Presentation Confirmation. In Submission quick view, admins can filter non-test submissions by friendly ID, expand a submission to see its main author, and export matching submissions and authors to Excel.
+- Feature: Admins can review presentation confirmations in the selected instance and export an Excel workbook with confirmation answers, abstract identifiers and titles, main author details, and presentation schedules. The report and export include submitted abstracts with a recorded acceptance type and exclude test submissions and submissions explicitly marked inactive.
+- Fix: Reports submenu links can wrap onto a second line without clipping on narrow sidebars.
+
+## 2026-11-20
+
+- Feature: Add an instance-specific Volunteer role in User Administration. Volunteers can start their own regular submissions for active top-level types outside public submission dates and without membership. Existing drafts and private late-submission links follow their current rules.
+- Update: Show email and organization in User Administration and preserve roles such as Speaker when saving.
+- Tests: Cover role assignment and removal, instance boundaries, submission type availability, and private-link expiration and revocation.
+
+## 2026-11-19
+
+- Feature: Choose blinded or unblinded abstract links when building reports. Saved reports retain the choice, and current and past-instance Excel exports use the corresponding link labels. Existing reports default to blinded links.
+- Security: Sign links for their selected visibility so blinded links cannot be changed to reveal authors. Unblinded read-only pages include parent and sub-abstract author details without requiring sign-in.
+- Tests: Cover visibility selection and restoration, export links, author display, and rejection of altered link modes.
+- Fix: Accept whole-pixel rounding at login artwork aspect-ratio boundaries so images such as 1122 by 1402 pixels can be uploaded.
+- Tests: Cover rounded 2:3 and 4:5 boundaries and reject dimensions beyond the rounding allowance.
+
+## 2026-11-18
+
+- Feature: Add a By Submission tab to Review Completion with assigned and completed review counts, including submissions with zero assignments. Both tabs share the submission-type selection. The submission tab has an editable target that defaults to three and a filter for entries below target. Conflict recusals are excluded from completed review counts.
+- Tests: Cover tab navigation, target filtering, duplicate assignments, zero-review submissions, and conflict recusals.
+
+## 2026-11-16
+
+- Fix: Include sub-abstracts in submission-author email audiences when their child submission type is selected, while keeping unfiltered email audiences limited to top-level submissions.
+- Tests: Cover direct child submission-type filtering for email recipients and merge fields.
+- Feature: Add presentation date, presentation time, and presentation session merge fields to submission email templates.
+- Tests: Cover presentation-detail substitution in submission email recipient data.
+- Fix: Automatically grant portal Admin on MemberClicks sign-in only for the authenticated profile's Admin member type, ignoring broader MemberClicks administrative authorities. Preserve existing portal roles and validate profile responses before synchronization.
+- Tests: Cover normalized Admin member types, non-Admin and malformed profiles, sign-in authority independence, and preservation of manually assigned roles.
+
+## 2026-11-13
+
+- Feature: Add optional presentation date, presentation time, and session name columns to decision imports, with omitted-column preservation and blank-cell clearing.
+- Tests: Cover parsing, validating, preserving, clearing, and importing optional presentation details.
+
+## 2026-11-12
+
+- Feature: Add configurable Biography fields for submission and sub-abstract authors, with multiline entry, saved-value editing, clearing, and required-field completion checks. Biography is also available for MemberClicks field mapping.
+- Maintenance: Add nullable `abstract_authors.author_bio`; manually apply `docs/database/author-biography.sql` before deployment. No database changes were applied.
+- Tests: Cover biography creation, editing, clearing, disabled-field handling, required validation, and submission-type configuration.
+
+- Feature: Add an optional dark mode logo with admin upload, removal, and preview before publishing. Landing, login, and dashboard pages fall back to the program logo when no dark mode logo is configured.
+- Update: Allow dark previews using the default palette without enabling custom dark colors.
+- Maintenance: Add nullable `abstract_instances.client_dark_theme_logo`; manually apply `docs/database/client-dark-theme-logo.sql` before deployment. No database changes were applied.
+- Tests: Cover dark logo publishing, removal, invalid asset URLs, and preview switching with program-logo fallback.
+
+- Update: Use the current instance name for browser tab titles and prefer valid HTTP(S) `favicon_url` images, retaining existing favicon fallbacks.
+- Maintenance: Add nullable `abstract_instances.favicon_url`; apply `docs/database/instance-favicon-url.sql` before deployment. The migration remains unapplied because database authentication failed.
+- Tests: Cover instance-name titles, custom favicon URLs, and fallback behavior for missing or invalid URLs.
+
+## 2026-11-11
+
+- Update: Rename the reviewer assignment list to Completed Submissions, add submission ID search and sortable data columns, and display results in an 80vh container with theme-matching scrollbars and sticky headers.
+
+- Fix: Apply shared review-completion rules, including conditional question visibility, to reviewer email previews and distribution. Scoring complete: No includes only reviewers with outstanding assignments in the current instance and excludes unassigned reviewers.
+- Tests: Verify matching preview and send audiences for both scoring-completion choices, conditional questions, and assignment scope.
+
+- Fix: Match reviewer imports to User accounts by email within the selected instance. Create separate User/Reviewer accounts for new emails and co-author-only matches, and preserve existing roles when adding Reviewer.
+
+- Update: Display panel quality, proposed assignments, blocked reviewer pairs, and unfilled submissions in separate 80vh sections with theme-matching scrollbars and keyboard-accessible scrolling.
+
+- Feature: Add an “Include all reviewers” option for assignment runs that bypasses reviewer-form eligibility mappings for the selected submission types, while retaining team filters, conflict exclusions, workload limits, and saved mappings.
+- Fix: Exclude Admin, admin, and ADMIN accounts from eligible reviewer lists, reviewer teams, and new automatic assignments. Preserve existing assignments and saved reviews.
+- Tests: Cover all-reviewer preview and insertion, mapping visibility and restoration, and admin exclusions in reviewer pools and team eligibility.
+
+- Fix: Save explicit negative conflict-of-interest responses so reopened reviews show the reviewer’s selection, while continuing to treat only affirmative responses as declared conflicts.
+
+## 2026-11-10
+
+- Feature: Add a reviewer completion report for administrators, with submission-type filtering, reviewer assignment totals, and completed and outstanding submission lists.
+- Tests: Cover batched completion reporting, duplicate assignments, conditional and conflict responses, child-abstract reviews, empty states, and filter navigation.
+
+## 2026-11-04
+
+- Update: Use the configured title on the login page and remove the fixed “Annual Meeting” subtitle and its appended year.
+
+## 2026-11-03
+
+- Fix: Keep co-author-only profiles out of sign-in and reject existing sessions tied to them. Neon and MemberClicks reuse an eligible account when the same person is listed as a co-author, preserving reviewer assignments and submission credits.
+- Fix: Let abstract forms save with attachments up to the existing 20 MB per-file limit by aligning Next.js request buffering with the server action limit.
+- Fix: Block reviewer assignments to a submission they authored through a separate profile by matching provider IDs within the instance and honoring verified profile links.
+
+## 2026-11-02
+
+- Fix: Preserve standard submission topic selections when an answer also contains write-ins. Add exact administrator-approved write-in mappings as a single-topic fallback only when no standard topics were selected; keep original answers and strict reviewer eligibility unchanged.
+- Update: Use author and coauthor identity as the sole automatic assignment conflict criterion. Sharing an author institution no longer blocks or flags a reviewer; retain institution variety as a soft preference and respect explicit reviewer recusals. Remove author-institution lookups and missing-affiliation warnings.
+- Feature: Improve automatic reviewer panels using mapped topic expertise, reviewer-form and profile institution checks, exact institution aliases, varied reviewer pairs, and balanced total workloads. Add explicit source configuration and panel quality reporting.
+- Update: Default to four reviewers per submission, fill only missing slots around preserved panels, and make workload caps optional. Retain every existing assignment and saved review; preserve recusals while adding eligible replacement slots. Team batches remain available.
+- Tests: Cover partial and full panels, current preferences and recusals at insertion, institution conflicts, topic visibility and aliases, repeatability, shortages, configuration boundaries, and a synthetic 66-reviewer/94-submission run.
+- Feature: Match new automatic reviewer assignments strictly to submission types selected on the Call for Reviewers form. Add administrator option-to-type mappings, excluded-reviewer reasons, and eligibility and shortage reporting by type while preserving existing assignments.
+- Maintenance: Configure submission type matching separately in each instance before its next algorithm run. Reuse existing saved responses and question settings without a database migration; missing, invalid, or ambiguous selections grant no automatic eligibility.
+- Tests: Cover mapping validation, conditional and legacy responses, type restrictions, preference changes between preview and insertion, existing assignment preservation, and mapping controls.
+- Feature: Include clickable View blinded abstract links in current and past-instance Excel report exports. Committee members can open a read-only submission and its sub-abstracts without signing in, with author strings hidden regardless of the submission type's review settings.
+- Security: Use dedicated, hostname-bound signatures for blinded access; reject altered links and removed submissions, prevent caching and indexing, and suppress referrers. No database migration is required.
+- Tests: Cover export filtering and authorization, Excel hyperlinks, token and instance boundaries, forced blinding, conditional responses, attachments, and public read-only views.
+
+## 2026-10-31
+
+### Added
+
+- Add an authenticated, instance-scoped Member Intel activity change feed with bounded pages, exact idempotent acknowledgments, durable deletion/relationship capture, and feed epochs. Existing member activity summaries remain compatible.
+- Prepare the additive database journal, receipt tables, runtime-role grants, and capture triggers in `docs/database/member-intel-activity-changes.sql`. The production migration has not been applied. Deploy this source feed before Member Intel's daily 2 AM Central changes-only consumer; see `docs/member-intel-activity-changes.md`.
+- Cover authentication, input validation, instance/consumer isolation, acknowledgments, and migration-required responses in contract tests.
+
+## 2026-10-30
+
+- Update: Enlarge and center logos on the login landing page, sign-in pages, and standalone account registration and recovery pages to match the sidebar logo sizing.
+- Feature: Add an admin-only View blinded abstract option to report actions and individual submission pages. Show the abstract ID, title, and saved responses without parent or sub-abstract author strings, preserving report navigation and requiring no reviewer assignment.
+- Tests: Cover author-string omission, admin and instance access boundaries, read-only draft views, report actions, and unchanged ordinary summaries.
+
+## 2026-10-29
+
+- Update: Enlarge and center the sidebar logo, and widen create and edit submission type dialogs while preserving mobile margins and vertical scrolling.
+- Fix: Allow standalone password setup and recovery forms to pass same-origin validation by using an origin-only referrer policy. Keep invitation tokens out of referrers, reject untrusted origins, and preserve MemberClicks, Neon, and private late-submission behavior.
+- Tests: Cover local-auth page and redirect policies, invitation completion and retries, untrusted-origin rejection, and unchanged SSO routes; verify native browser form submission.
+- Update: Widen add and edit question dialogs for submissions, reviews, reviewer calls, and presentation confirmations to match the email dialog width while preserving field order, mobile stacking, and vertical scrolling.
+
+## 2026-10-28
+
+- Feature: Allow review checkbox questions to enforce a maximum selection count and conditional review questions to match multiple radio or dropdown answers.
+- Update: Make completed reviews explicitly editable until their submission type's review deadline, then keep saved answers available to view and reject late saves.
+- Tests: Cover selection limits, recommendation branching, saved-review edits, and deadline locking.
+- Fix: Show active legacy email templates with unset type markers in the email administration list, while keeping default submission notifications on their separate page.
+
+## 2026-10-22
+
+- Feature: Add an optional report column that combines all coauthor names into one cell, while always showing the submitting author immediately before the contact email in report tables and Excel exports.
+- Tests: Cover saved-report compatibility, author-name loading, and CSV and Excel column output.
+
+## 2026-10-20
+
+- Fix: Keep submission type names visible on existing dashboard submissions after the type is inactive or closed, while preserving availability rules for starting new submissions.
+- Fix: Give reviewer teams separate batches when they review the same submission types. Skip every abstract with an existing reviewer assignment, including partially assigned abstracts, and insert new assignments without deleting or replacing existing rows.
+- Fix: Include existing reviewer workloads across eligible submissions in the instance when enforcing reviewer limits. Recalculate and insert within a serializable transaction to protect concurrent team runs.
+- Update: Show how many assigned abstracts were skipped, explain batch preservation, and require a fresh preview after insertion or an uncertain response.
+- Tests: Reproduce sequential Team A/Team B runs over 81 abstracts, repeat-run capacity limits, manual and partial assignment preservation, deduplicated workloads, and concurrent-run conflicts.
+
+## 2026-10-19
+
+- Feature: Add standalone email/password authentication for explicitly enabled instances, including verified registration, password recovery, account settings, administrator invitations, suspension, and session revocation. Preserve existing MemberClicks and Neon login behavior.
+- Security: Store Argon2id credentials separately from editable author profiles, hash single-use email tokens and revocable session secrets, and recheck login email under lock during recovery and login. Retain per-email and per-account limits without requiring a trusted-IP proxy header or a shared anonymous instance quota.
+- Compatibility: Keep standalone submissions free and open to nonmembers, disable AMS search/payment paths for local instances, and limit local submission history to the current instance.
+- Maintenance: Include manual standalone-auth SQL, activation and rollback instructions, dedicated auth-email SES configuration, and explicit administrator-bootstrap and cleanup commands. Apply the SQL separately before deploying; no migration or instance activation runs automatically.
+- Tests: Cover standalone enrollment, recovery, email-change races, coauthor claiming, session revocation, role and instance boundaries, account/email rate-limit isolation, and preserved MemberClicks/Neon paths.
+- Fix: Exclude deleted and test submissions from assignment algorithm previews and insertion while retaining eligible legacy submissions with an unset active flag.
+- Feature: Add instance-specific reviewer teams with administrator-defined names and membership, including support for existing imported team numbers. Team changes preserve existing submission assignments.
+- Feature: Run automatic assignments for a selected reviewer team and one or more submission types, preserving assignments outside the selected submission scope. Reject stale instance selections and invalid team, type, or reviewer selections.
+- Maintenance: Add team-name storage and deployment SQL in `docs/database/reviewer-teams.sql`, plus administration and assignment-scope documentation.
+- Tests: Cover assignment exclusions, scoped publication, team membership changes, authorization, instance isolation, legacy teams, and team/type selection controls.
+
+## 2026-10-16
+
+- Update: Store poster numbers as nullable text and preserve letter suffixes, prefixes, and leading zeros in journal previews, views, and exports. Coordinate deployment with `docs/database/poster-number-text.sql`.
+- Fix: Sort poster labels naturally, with empty labels last and existing secondary sort criteria preserved. Add regression coverage for text labels, long numbers, grouping, and tie-breakers.
+
+- Fix: Deleting a submission type question now marks it inactive, preserving the question and its existing answers. Update the confirmation and success messages to explain this behavior.
+- Tests: Cover question deactivation, answer preservation, page-linked questions, admin authorization, and instance scoping.
+- Fix: Load submission checkbox responses from their saved answer arrays without splitting choice labels or free-text Other answers at commas. Retain comma-separated text as a fallback for legacy answers without a populated array.
+- Tests: Cover comma-containing category labels, existing extra values, genuine Other responses, and legacy scalar answers through the submission edit page. Preserve question configuration and saved responses.
+
 ## 2026-10-15
 
 - Update: Send web and scheduled-reminder email directly through Amazon SES using the existing IAM group policy and dedicated `SES_*` settings, removing the AWS-API email relay dependency.
