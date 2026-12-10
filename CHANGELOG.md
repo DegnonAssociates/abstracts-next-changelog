@@ -4,6 +4,8 @@ This changelog tracks notable features, updates, fixes, tests, and maintenance w
 
 ## 2026-12-10
 
+- **Feature** — Admins can set optional Call for Reviewers opening and closing times in General Configuration using the instance time zone. The schedule applies to direct links and is checked again when a reviewer submits.
+- **Deployment** — Apply `docs/database/reviewer-call-window.sql` before deploying to add the two optional schedule fields.
 - **Feature** — Admins can reserve a submission topic for a reviewer team within an instance. Matching enforces the restriction in both directions, uses standard matching for the remaining pool, and flags existing panel members outside the selected rules.
 - **Feature** — Admins can preview presentation confirmation, call-for-reviewers, review, and submission forms. Sample answers trigger the same conditional questions as the live forms and are discarded when the preview closes.
 - **Feature** — Admins can map custom email tags to submission questions, review questions, and decision annotations. Author email bodies resolve each tag for the recipient’s submission and separate answers from multiple reviewers. Copying a submission type or instance preserves its mappings.
