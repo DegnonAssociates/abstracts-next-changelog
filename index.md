@@ -8,6 +8,7 @@ This changelog tracks notable features, updates, fixes, tests, and maintenance w
 
 ## 2026-12-16
 
+- **Fix** — Removing an author from a submission now preserves their profile, submitter access and links to other submissions.
 - **Fix** — Reviewer PDFs preserve scientific symbols and include PNG, JPEG, PDF and Word (DOCX) uploads, even when a file has the wrong extension. If a file cannot be included, the packet identifies it and directs reviewers to the original on the review page.
 
 ## 2026-12-10
