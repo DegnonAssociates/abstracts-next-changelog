@@ -6,6 +6,10 @@ title: Changelog
 
 This changelog tracks notable features, updates, fixes, tests, and maintenance work applied to the app since its creation. Entries are listed in reverse chronological order and are based on the non-merge Git history through commit `7ef3c8d`.
 
+## 2026-12-16
+
+- **Fix** — Reviewer PDFs preserve scientific symbols and include PNG, JPEG, PDF and Word (DOCX) uploads, even when a file has the wrong extension. If a file cannot be included, the packet identifies it and directs reviewers to the original on the review page.
+
 ## 2026-12-10
 
 - **Feature** — Admins can set optional Call for Reviewers opening and closing times in General Configuration using the instance time zone. The schedule applies to direct links and is checked again when a reviewer submits.
