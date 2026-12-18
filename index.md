@@ -8,6 +8,7 @@ This changelog tracks notable features, updates, fixes, tests, and maintenance w
 
 ## 2026-12-18
 
+- **Feature** — Reviewer Import selects the CSV template for the instance’s login provider. Neon uses the account ID (`neon_id`) and MemberClicks uses `mc_id`. Both require email. Validation flags conflicting Neon accounts before import.
 - **Update** — When a submission type reaches its review deadline, its assignments disappear from non-admin reviewers’ dashboards and direct links to reviews and PDF packets close. Admin reviewers retain read-only access.
 
 ## 2026-12-17
