@@ -6,6 +6,10 @@ title: Changelog
 
 This changelog tracks notable features, updates, fixes, tests, and maintenance work applied to the app since its creation. Entries are listed in reverse chronological order and are based on the non-merge Git history through commit `7ef3c8d`.
 
+## 2026-12-18
+
+- **Update** — When a submission type reaches its review deadline, its assignments disappear from non-admin reviewers’ dashboards and direct links to reviews and PDF packets close. Admin reviewers retain read-only access.
+
 ## 2026-12-17
 
 - **Feature** — Submitters and admins can mark someone as the submitter only on an abstract’s Authors page. The submitter keeps access and receives confirmation emails without appearing in author lists, review packets, reports or programs as an author.
